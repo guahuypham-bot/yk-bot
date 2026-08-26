@@ -1,0 +1,34 @@
+import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+
+COIN_NAME = "$YK"
+COIN_MINT = "JA49EqVBqcTG7b3VQjnTvjmNnvmZCXGG26NEJ7Cgpump"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "🚀 Welcome to $YK!\n\n"
+        "🟢 /buy - Buy $YK\n"
+        "🔴 /sell - Sell $YK\n"
+        "💣 /dump - Sell all $YK\n"
+        "💰 /price - Check price\n"
+        "📊 /chart - View chart"
+    )
+
+async def price(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        f"💰 {COIN_NAME}\n\n"
+        f"Mint Address:\n{COIN_MINT}\n\n"
+        "Price data coming soon..."
+    )
+
+app = Application.builder().token(BOT_TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(CommandHandler("price", price))
+
+print("🚀 $YK Telegram bot is running!")
+
+app.run_polling()
